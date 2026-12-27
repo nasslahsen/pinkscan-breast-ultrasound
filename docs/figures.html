@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Two figures of the documentation. scripts/render_figures.py fills in the scans and the scores,
+     then saves each section to docs/images/, in light and dark. -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; font-weight: 600; src: url(../static/fonts/inter-latin-600-normal.woff2); }
+  @font-face { font-family: Inter; font-weight: 700; src: url(../static/fonts/inter-latin-700-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { --ink: #45021F; margin: 0; background: transparent; color: var(--ink); font: 600 40px/1.1 Inter, sans-serif; letter-spacing: -0.035em; }
+  body.dark { --ink: #FFFFFF; }
+  section { width: 1280px; }
+  img { display: block; }
+
+  #wall { display: grid; grid-template-columns: 7fr 5fr; gap: 0 56px; padding: 4px 0 36px; }
+  #wall h2 { margin: 0 0 28px; font-size: 60px; font-weight: 700; letter-spacing: -0.045em; }
+  .tiles { display: grid; gap: 8px; align-content: start; }
+  .tiles img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+  .key { grid-column: 1 / -1; display: flex; gap: 56px; margin-top: 40px; font-size: 50px; }
+  .key span { display: flex; align-items: center; gap: 16px; }
+  .key i { width: 48px; height: 48px; border-radius: 10px; background: #E0106F; }
+  .key i.benign { background: #8D8D92; }
+
+  #steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 88px; padding: 4px 0 36px; }
+  #steps div { position: relative; }
+  #steps .view { width: 100%; aspect-ratio: 1; border-radius: 32px; overflow: hidden; }
+  #steps .view img { width: 100%; height: 100%; }
+  #steps .cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  #steps .cells i { border-radius: 8px; }
+  #steps p { margin: 28px 0 0; font-size: 49px; white-space: nowrap; font-weight: 700; }
+  #steps svg { position: absolute; left: calc(100% + 20px); top: 154px; width: 48px; fill: none; stroke: #E0106F; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+
+<section id="wall">
+  <div><h2>Called benign</h2><div class="tiles" style="grid-template-columns: repeat(7, 1fr)"></div></div>
+  <div><h2>Called malignant</h2><div class="tiles" style="grid-template-columns: repeat(5, 1fr)"></div></div>
+  <div class="key"><span><i class="benign"></i>Really benign</span><span><i></i>Really malignant</span></div>
+</section>
+
+<section id="steps">
+  <div><div class="view"><img data-step="scan" alt=""></div><p>Your scan</p><svg viewBox="0 0 48 48"><path d="M4 24h40M28 8l16 16-16 16"/></svg></div>
+  <div><div class="view cells"></div><p>What counted</p><svg viewBox="0 0 48 48"><path d="M4 24h40M28 8l16 16-16 16"/></svg></div>
+  <div><div class="view"><img data-step="overlay" alt=""></div><p></p></div>
+</section>
+
+<script>
+  async function fill({ wall, scan, cells, overlay, result }) {
+    document.querySelectorAll(".tiles").forEach((tiles, side) => {
+      tiles.innerHTML = wall[side].map((src) => `<img src="${src}">`).join("");
+    });
+    document.querySelector("[data-step=scan]").src = scan;
+    document.querySelector("[data-step=overlay]").src = overlay;
+    document.querySelector(".cells").innerHTML =
+      cells.map((colour) => `<i style="background: rgb(${colour})"></i>`).join("");
+    document.querySelector("#steps div:last-child > p").textContent = result;
+    await Promise.all([...document.images].map((img) => img.decode()));
+    await document.fonts.ready;
+  }
+</script>
+</html>

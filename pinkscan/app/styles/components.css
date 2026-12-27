@@ -1,0 +1,742 @@
+/* PinkScan components. Class names match pinkscan/app/components.py. */
+
+/* Section title */
+.ps-section-title {
+  margin: 48px 0 4px;
+}
+
+.ps-section-title:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.ps-section-title h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.ps-page-header + .ps-section-title {
+  margin-top: 24px;
+}
+
+/* Cards: HTML cards and keyed native containers share one look */
+.ps-card,
+[class*="st-key-ps-card"] {
+  background: var(--tile);
+  border-radius: var(--radius-card);
+  padding: var(--pad);
+  box-sizing: border-box;
+}
+
+.ps-card-title {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.ps-card-text {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+}
+
+/* Streamlit's own list and paragraph spacing, reset inside the cards */
+.ps-card-text :is(p, ul, li) {
+  margin: 0 !important;
+  font-size: inherit !important;
+}
+
+.ps-card-text ul {
+  padding-left: 20px !important;
+}
+
+.ps-card-text li {
+  padding: 0 !important;
+}
+
+.ps-card-text li + li,
+.ps-card-text p + p,
+.ps-card-text + .ps-card-text {
+  margin-top: 10px !important;
+}
+
+.ps-card-text li::marker {
+  color: var(--pink-600);
+}
+
+.ps-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ps-svg {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--ps-icon) center / contain no-repeat;
+  mask: var(--ps-icon) center / contain no-repeat;
+}
+
+.ps-icon .ps-svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Cards side by side share the row height (desktop; phones stack them) */
+@media (min-width: 641px) {
+  [data-testid="stColumn"] > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"]:last-child :is(.ps-card, .ps-kpi, .ps-table-wrap, .ps-result)) {
+    height: 100%;
+  }
+
+  [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:last-child:has(.ps-card, .ps-kpi, .ps-table-wrap, .ps-result) {
+    flex: 1 1 auto;
+  }
+
+  [data-testid="stElementContainer"]:last-child > [data-testid="stHtml"]:has(> :is(.ps-card, .ps-kpi, .ps-table-wrap, .ps-result):last-child),
+  [data-testid="stElementContainer"]:last-child > [data-testid="stHtml"] > :is(.ps-card, .ps-kpi, .ps-table-wrap, .ps-result):last-child {
+    height: 100%;
+  }
+
+  /* A title above the card in the same block takes its share of that height */
+  [data-testid="stHtml"]:has(> .ps-section-title + :is(.ps-card, .ps-table-wrap)) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-testid="stHtml"] > .ps-section-title + :is(.ps-card, .ps-table-wrap):last-child {
+    flex: 1 1 auto;
+    height: auto !important;
+  }
+}
+
+/* KPI tiles */
+.ps-kpi {
+  height: 100%;
+  min-height: 188px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+  border-radius: var(--radius-card);
+  background: var(--tile);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.ps-kpi-value {
+  color: var(--pink-600);
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ps-kpi-label {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.ps-kpi-sub {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+[data-testid="stHorizontalBlock"]:has(.ps-kpi) {
+  align-items: stretch;
+}
+
+[data-testid="stColumn"]:has(.ps-kpi) [data-testid="stElementContainer"],
+[data-testid="stColumn"]:has(.ps-kpi) [data-testid="stHtml"] {
+  height: 100%;
+}
+
+.ps-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 16px;
+}
+
+.ps-card .ps-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ps-row span {
+  color: var(--text-primary);
+}
+
+.ps-row strong {
+  color: var(--text-primary);
+  text-align: right;
+  font-weight: 700;
+}
+
+/* Tables with the pink header row */
+.ps-table-wrap {
+  overflow-x: auto;
+  padding: 16px var(--pad);
+  border-radius: var(--radius-card);
+  background: var(--tile);
+  box-sizing: border-box;
+}
+
+.ps-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.ps-table thead th {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--pink-700);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ps-table td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-primary);
+}
+
+.ps-table :is(th, td) + :is(th, td) {
+  padding-left: 32px;
+}
+
+.ps-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ps-table thead th.ps-num {
+  text-align: right;
+}
+
+.ps-table td.ps-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.ps-pill {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.ps-pill.benign {
+  background: var(--pink-200);
+  color: var(--pink-700);
+}
+
+.ps-pill.malignant {
+  background: var(--fill-hot);
+  color: #FFFFFF;
+}
+
+.ps-pill.neutral {
+  background: var(--pink-100);
+  color: var(--pink-700);
+}
+
+/* Model output panel: pale pink for benign, hot pink for malignant */
+.ps-result {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  border-radius: var(--radius-card);
+  box-sizing: border-box;
+}
+
+.ps-result.benign {
+  background: var(--gradient-soft);
+  color: var(--on-soft);
+}
+
+.ps-result.malignant {
+  background: var(--gradient-hot);
+  color: #FFFFFF;
+}
+
+.ps-result-class {
+  margin-bottom: 32px;
+  font-family: var(--font-heading);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.ps-result .ps-rows {
+  margin-top: auto;
+}
+
+.ps-result .ps-row {
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: 17px;
+}
+
+.ps-result .ps-row:last-child {
+  padding-bottom: 0;
+}
+
+.ps-result .ps-row :is(span, strong) {
+  color: inherit;
+}
+
+/* Every test score as a dot, one row per class, with the threshold across both */
+.ps-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  padding: 32px 0 28px;
+}
+
+.ps-strip > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ps-strip-lane {
+  position: relative;
+  height: 96px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(224, 16, 111, 0.28);
+}
+
+.ps-strip-lane:nth-of-type(2) {
+  border-bottom: 1px solid rgba(224, 16, 111, 0.28);
+}
+
+.ps-strip-lane i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  margin-left: -7px;
+  box-sizing: border-box;
+  border: 2px solid #D9106F;
+  border-radius: 50%;
+}
+
+.ps-strip-lane i.on {
+  background: #D9106F;
+}
+
+body:has(.ps-theme-dark) .ps-feature .ps-strip-lane i,
+body:has(.ps-theme-dark) .ps-card .ps-strip-lane i,
+body:has(.ps-theme-dark) [class*="st-key-ps-card"] .ps-strip-lane i {
+  border-color: #FF6BAF;
+}
+
+body:has(.ps-theme-dark) .ps-feature .ps-strip-lane i.on,
+body:has(.ps-theme-dark) .ps-card .ps-strip-lane i.on,
+body:has(.ps-theme-dark) [class*="st-key-ps-card"] .ps-strip-lane i.on {
+  background: #FF6BAF;
+}
+
+.ps-strip-axis {
+  position: absolute;
+  inset: 32px 0 28px 84px;
+  pointer-events: none;
+}
+
+.ps-strip-axis b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: currentColor;
+}
+
+.ps-strip-axis span {
+  position: absolute;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ps-strip-threshold span {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ps-strip-mark {
+  color: var(--on-soft);
+}
+
+.ps-strip-mark span {
+  bottom: calc(100% + 6px);
+  left: 0;
+}
+
+.ps-strip-mark.left span {
+  right: 0;
+  left: auto;
+}
+
+/* Short facts in large type */
+.ps-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 32px;
+}
+
+.ps-facts strong {
+  display: block;
+  color: var(--pink-600);
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-facts span {
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+/* Sample gallery: the button covers its picture */
+[class*="st-key-ps-sample-"] {
+  position: relative;
+  gap: 0 !important;
+}
+
+[class*="st-key-ps-sample-"] [data-testid="stImage"] img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+[class*="st-key-ps-sample-"] [data-testid="stElementToolbar"] {
+  display: none;
+}
+
+[class*="st-key-ps-sample-"] .stButton,
+[class*="st-key-ps-sample-"] [data-testid="stElementContainer"]:has(.stButton) {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+}
+
+[class*="st-key-ps-sample-"] .stButton button {
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px 16px;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, transparent 55%, rgba(42, 4, 24, 0.78)) !important;
+  color: #FFFFFF !important;
+}
+
+[class*="st-key-ps-sample-"] .stButton button:hover {
+  background: linear-gradient(180deg, rgba(228, 17, 111, 0.12) 30%, rgba(224, 16, 111, 0.95)) !important;
+}
+
+[class*="st-key-ps-sample-on"] .stButton button {
+  box-shadow: 0 0 0 3px var(--bg-page), 0 0 0 7px var(--pink-600);
+}
+
+/* The gallery stays three across on a phone */
+@media (max-width: 640px) {
+  .st-key-ps-gallery [data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .st-key-ps-gallery [data-testid="stColumn"] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  [class*="st-key-ps-sample-"] [data-testid="stImage"] img,
+  [class*="st-key-ps-sample-"] .stButton button {
+    border-radius: 16px !important;
+  }
+
+  [class*="st-key-ps-sample-"] .stButton button {
+    padding: 8px 4px;
+  }
+
+  [class*="st-key-ps-sample-"] .stButton button * {
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+}
+
+/* Images keep a square frame whatever their shape */
+[class*="st-key-ps-frame"] [data-testid="stImage"] img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #12040B;
+}
+
+/* Holds the image's place until one is uploaded */
+.ps-empty {
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  background: var(--gradient-soft);
+}
+
+/* The model button closes the left column on the image's bottom edge */
+@media (min-width: 641px) {
+  [data-testid="stColumn"]:has(.st-key-ps-source) > [data-testid="stVerticalBlock"] {
+    height: 100%;
+  }
+
+  [data-testid="stLayoutWrapper"]:has(> .st-key-ps-source) {
+    flex: 1;
+  }
+
+  /* The drop area fills the height between the source switch and the notes */
+  .st-key-ps-source [data-testid="stElementContainer"]:has([data-testid="stFileUploader"]) {
+    flex: 1;
+  }
+
+  .st-key-ps-source [data-testid="stFileUploader"] {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .st-key-ps-source [data-testid="stFileUploader"] section {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .st-key-ps-source [data-testid="stFileUploader"] section > * {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .st-key-ps-source {
+    height: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* The three Grad-CAM controls: a label line, then the control */
+.st-key-ps-card-controls [data-testid="stWidgetLabel"] p {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.st-key-ps-card-controls [data-testid="stWidgetLabel"],
+.ps-colorbar-label {
+  height: 20px;
+  min-height: 20px;
+  margin: 0 0 12px !important;
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.ps-colorbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.ps-colorbar-gradient {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #30123B, #4686FB, #1AE4B6, #A2FC3C, #FABA39, #E4460A, #7A0403);
+}
+
+/* Terms on the left line, their explanation on one shared line */
+.ps-terms {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ps-terms > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 22%) minmax(0, 1fr);
+  gap: var(--gap);
+  padding: 16px 0;
+  border-top: 1px solid var(--border-soft);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.ps-terms > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ps-terms > div:last-child {
+  padding-bottom: 0;
+}
+
+.ps-terms :is(dt, dd) {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+.ps-terms dt {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ps-terms dd {
+  color: var(--text-primary);
+}
+
+/* Tech-stack pills */
+.ps-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ps-pills span {
+  padding: 9px 17px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-100);
+  color: var(--pink-700);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Numbered references */
+.ps-refs {
+  margin: 0;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.ps-refs li {
+  display: flex;
+  gap: 16px;
+  margin: 0 !important;
+  padding: 16px 0 !important;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ps-refs li:last-child {
+  border-bottom: 0;
+}
+
+.ps-ref-num {
+  width: 18px;
+  flex-shrink: 0;
+  color: var(--pink-600);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ps-refs strong {
+  color: var(--text-primary);
+}
+
+.ps-refs a {
+  color: var(--pink-600);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  /* Streamlit stacks columns on phones; keep the stacked cards close together */
+  [data-testid="stHorizontalBlock"] {
+    row-gap: 12px !important;
+  }
+
+  /* KPI tiles stay two per row */
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .ps-kpi) {
+    flex-flow: row wrap !important;
+    gap: 12px !important;
+  }
+
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .ps-kpi) > [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - 6px) !important;
+    min-width: calc(50% - 6px) !important;
+  }
+
+  .ps-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ps-section-title {
+    margin-top: 32px;
+  }
+
+  .ps-section-title h2 {
+    font-size: 28px;
+  }
+
+  .ps-terms > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .ps-kpi {
+    min-height: 168px;
+    padding: 22px 18px 18px;
+  }
+
+  .ps-kpi-value {
+    font-size: 38px;
+  }
+
+  .ps-table thead th,
+  .ps-table td {
+    padding: 12px 0;
+    font-size: 12.5px;
+  }
+
+  .ps-table :is(th, td) + :is(th, td) {
+    padding-left: 12px;
+  }
+
+  .ps-table thead th {
+    white-space: normal;
+  }
+}

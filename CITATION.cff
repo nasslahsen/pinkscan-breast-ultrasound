@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use PinkScan, please cite it as below, and cite the Curated BUSI and BUSI datasets."
+title: "PinkScan: breast ultrasound classification with Grad-CAM explanations (research prototype)"
+type: software
+authors:
+  - given-names: Oumayma
+    family-names: Nasslahsen
+repository-code: "https://github.com/nasslahsen/pinkscan-breast-ultrasound"
+license: MIT
+keywords:
+  - breast ultrasound
+  - medical imaging
+  - deep learning
+  - Grad-CAM
+  - MobileNetV2
+references:
+  - type: dataset
+    title: "Curated BUSI"
+    authors:
+      - family-names: Aumente-Maestro
+        given-names: C.
+      - family-names: Díez
+        given-names: J.
+      - family-names: Remeseiro
+        given-names: B.
+    doi: "10.5281/zenodo.19047974"
+    license: CC-BY-4.0
+  - type: article
+    title: "Dataset of breast ultrasound images"
+    authors:
+      - family-names: Al-Dhabyani
+        given-names: W.
+      - family-names: Gomaa
+        given-names: M.
+      - family-names: Khaled
+        given-names: H.
+      - family-names: Fahmy
+        given-names: A.
+    journal: "Data in Brief"
+    volume: 28
+    year: 2020
+    doi: "10.1016/j.dib.2019.104863"

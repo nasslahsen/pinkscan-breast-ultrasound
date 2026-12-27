@@ -1,0 +1,60 @@
+{
+  "dataset": {
+    "name": "BUS-BRA",
+    "doi": "10.5281/zenodo.8231412",
+    "license": "CC BY 4.0",
+    "citation": "Gómez-Flores W., Gregorio-Calas M. J., Pereira W. C. A. (2024). BUS-BRA: A Breast Ultrasound Dataset for Assessing Computer-aided Diagnosis Systems. Medical Physics 51:3110-3123. doi:10.1002/mp.16812"
+  },
+  "images": 1875,
+  "patients": 1064,
+  "threshold": 0.7047551870346069,
+  "confusion": {
+    "tp": 405,
+    "fn": 202,
+    "fp": 488,
+    "tn": 780
+  },
+  "sensitivity": {
+    "value": 0.6672158154859967,
+    "ci95": [
+      0.628780843704825,
+      0.7035475373353661
+    ],
+    "k": 405,
+    "n": 607
+  },
+  "specificity": {
+    "value": 0.6151419558359621,
+    "ci95": [
+      0.5880509156312854,
+      0.6415374230423354
+    ],
+    "k": 780,
+    "n": 1268
+  },
+  "ppv": {
+    "value": 0.45352743561030234,
+    "ci95": [
+      0.4211434097620187,
+      0.48630958974201843
+    ],
+    "k": 405,
+    "n": 893
+  },
+  "npv": {
+    "value": 0.7942973523421588,
+    "ci95": [
+      0.7678917792380462,
+      0.8184093060478657
+    ],
+    "k": 780,
+    "n": 982
+  },
+  "auc": {
+    "value": 0.7017186452481304,
+    "ci95": [
+      0.6692980160700357,
+      0.7330390743031656
+    ]
+  }
+}

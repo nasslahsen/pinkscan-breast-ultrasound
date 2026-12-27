@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Downloaded dataset (fetch with scripts/download_data.py)
+data/curated_busi/
+data/cross_validation/
+data/bus_bra/
+
+# Local uploads, databases and logs
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Personal notes
+notes/
+scratch/
+TODO.md
+NOTES.md
+node_modules/

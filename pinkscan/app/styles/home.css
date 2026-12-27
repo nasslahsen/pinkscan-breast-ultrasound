@@ -1,0 +1,466 @@
+/* The hero panel, page headers and the sections of the home page. Everything
+   sits on the page grid in tokens.css. Class names match pinkscan/app/components.py. */
+
+/* Room for the floating bar */
+.ps-page-top {
+  height: var(--page-top);
+}
+
+/* Page title on the inner pages */
+.ps-page-header {
+  padding: 28px 0 12px;
+}
+
+.ps-page-header h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ps-page-header p {
+  margin: 14px 0 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Hero: one panel that runs from hot pink to white behind the scan */
+.st-key-ps-hero {
+  padding: 48px;
+  border-radius: 40px;
+  background: var(--gradient-stage);
+  box-sizing: border-box;
+}
+
+.st-key-ps-hero [data-testid="stHorizontalBlock"]:has(.ps-scanner) {
+  column-gap: 48px !important;
+}
+
+@media (min-width: 641px) {
+  .st-key-ps-hero [data-testid="stHorizontalBlock"]:has(.ps-scanner) {
+    flex-wrap: nowrap;
+  }
+
+  .st-key-ps-hero [data-testid="stColumn"] {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+.ps-hero h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: clamp(44px, 5.4vw, 76px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #FFFFFF !important;
+}
+
+.ps-hero p {
+  margin: 24px 0 0;
+  max-width: 380px;
+  color: #FFFFFF;
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+.st-key-ps-cta {
+  margin-top: 12px;
+  gap: 12px;
+}
+
+.st-key-ps-hero [data-testid="stPageLink"] a {
+  min-width: 152px;
+  min-height: 52px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.st-key-ps-hero [data-testid="stPageLink"] a:hover {
+  background: rgba(255, 255, 255, 0.32) !important;
+}
+
+.st-key-ps-hero .st-key-ps-cta-primary [data-testid="stPageLink"] a {
+  background: #FFFFFF !important;
+  color: #A8004F !important;
+}
+
+.st-key-ps-hero .st-key-ps-cta-primary [data-testid="stPageLink"] a:hover {
+  background: #FFE0EE !important;
+}
+
+/* The scan: a light bar sweeps the ultrasound and uncovers its Grad-CAM map */
+.ps-scanner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  background: #1A0510;
+}
+
+.ps-scanner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-scanner-heat {
+  clip-path: inset(0 0 0 52%);
+  animation: ps-reveal 7s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+.ps-scanner-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #FFFFFF;
+  box-shadow: 0 0 26px 7px rgba(255, 126, 182, 0.95);
+  animation: ps-sweep 7s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@keyframes ps-reveal {
+  from { clip-path: inset(0 0 0 94%); }
+  to   { clip-path: inset(0 0 0 6%); }
+}
+
+@keyframes ps-sweep {
+  from { left: 94%; }
+  to   { left: 6%; }
+}
+
+.ps-scanner-tag {
+  position: absolute;
+  inset: auto 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px) saturate(160%);
+  color: #3A0524;
+}
+
+.ps-scanner-tag strong {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+/* White tiles on the pale page */
+.ps-stat,
+.ps-feature {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad);
+  border-radius: var(--radius-card);
+  background: var(--tile);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+/* Results: the ROC curve beside one dot per test image */
+.ps-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.ps-stat-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ps-stat-value {
+  color: var(--pink-600);
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.ps-stat-label {
+  text-align: right;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.ps-stat-curve {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 92px;
+  height: 0;
+  margin-top: 28px;
+  border-bottom: 2px solid var(--pink-200);
+  box-sizing: border-box;
+}
+
+.ps-dots {
+  display: grid;
+  gap: 8px 0;
+  justify-content: space-between;
+  margin: 28px 0 16px;
+}
+
+.ps-dots i {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--pink-600);
+  border-radius: 50%;
+}
+
+.ps-dots i.on {
+  background: var(--pink-600);
+}
+
+.ps-stat-sub {
+  margin-top: auto;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+/* Feature grid: two halves with large pictures, then three thirds with a strip */
+.ps-features {
+  --strip: 150px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.ps-feature {
+  grid-column: span 2;
+}
+
+.ps-feature-evidence,
+.ps-feature-threshold {
+  grid-column: span 3;
+}
+
+.ps-feature h3 {
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ps-feature-visual {
+  flex: 1;
+  position: relative;
+}
+
+.ps-feature figure {
+  margin: 0;
+}
+
+.ps-feature figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.ps-feature figcaption {
+  height: 28px;
+  padding-top: 10px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.ps-feature-evidence .ps-feature-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.ps-feature-threshold .ps-strip {
+  height: 100%;
+  padding: 0 0 28px;
+  box-sizing: border-box;
+  grid-auto-rows: 1fr;
+}
+
+.ps-feature-threshold .ps-strip-lane {
+  height: 100%;
+}
+
+.ps-feature-threshold .ps-strip-axis {
+  inset: 0 0 28px 84px;
+}
+
+.ps-feature-fade figure img {
+  height: var(--strip);
+  aspect-ratio: auto;
+}
+
+.ps-feature-fade figure + figure {
+  position: absolute;
+  inset: 0;
+  animation: ps-fade-map 6s ease-in-out infinite alternate;
+}
+
+@keyframes ps-fade-map {
+  0%, 12%   { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+
+/* A small page: the image, its map and a few lines */
+.ps-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) 8px 8px;
+  gap: 10px;
+  height: var(--strip);
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--pink-50);
+  box-sizing: border-box;
+}
+
+.ps-page figure {
+  min-height: 0;
+}
+
+.ps-page figure img {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+
+.ps-page i {
+  grid-column: span 2;
+  border-radius: 4px;
+  background: var(--pink-200);
+}
+
+.ps-page i:last-child {
+  width: 65%;
+}
+
+.ps-feature-log .ps-rows {
+  height: var(--strip);
+}
+
+.ps-feature-log .ps-row {
+  flex: 1;
+  align-items: center;
+  padding: 0;
+  font-size: 16px;
+}
+
+.ps-feature-log .ps-row:first-child {
+  border-top: 1px solid var(--border-soft);
+}
+
+@media (max-width: 1000px) {
+  .ps-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ps-feature,
+  .ps-feature-evidence,
+  .ps-feature-threshold {
+    grid-column: 1 / -1;
+  }
+
+  .ps-feature-threshold .ps-strip {
+    height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ps-page-header {
+    padding: 12px 0 4px;
+  }
+
+  .ps-page-header h1 {
+    font-size: 40px;
+  }
+
+  .st-key-ps-hero {
+    padding: 28px 20px 20px;
+    border-radius: 32px;
+    background: var(--gradient-stage-tall);
+  }
+
+  .st-key-ps-hero [data-testid="stHorizontalBlock"] {
+    row-gap: 28px !important;
+  }
+
+  .ps-hero h1 {
+    font-size: 46px;
+  }
+
+  .ps-hero p {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .st-key-ps-cta > * {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  .st-key-ps-cta :is(.st-key-ps-cta-primary, [data-testid="stElementContainer"], [data-testid="stPageLink"]) {
+    width: 100% !important;
+  }
+
+  .st-key-ps-hero [data-testid="stPageLink"] a {
+    min-width: 0;
+    padding: 0 12px;
+  }
+
+  .ps-scanner-tag {
+    inset: auto 12px 12px;
+    padding: 12px 16px;
+  }
+
+  .ps-scanner-tag strong {
+    font-size: 24px;
+  }
+
+  .ps-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ps-stat-value {
+    font-size: 50px;
+  }
+
+  .ps-dots {
+    gap: 5px;
+  }
+
+  .ps-dots i {
+    width: 18px;
+    height: 18px;
+  }
+}

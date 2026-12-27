@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · PinkScan</title>
+<meta name="description" content="{description}">
+<meta name="theme-color" content="#2b2b2d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title} · PinkScan">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{site}/assets/social-preview.png">
+<meta property="og:url" content="{site}{path}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{site}{path}">
+<link rel="alternate" hreflang="en" href="{site}/try">
+<link rel="alternate" hreflang="fr" href="{site}/fr/try">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preload" href="/assets/home/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/workspace.css?v={version}">
+<script type="module" src="/assets/workspace.js?v={version}"></script>
+</head>
+<body>
+<h1 class="unseen" data-t="heading"></h1>
+
+<header class="menu">
+  <a class="brand" href="/"><img src="/assets/logo.svg" width="26" height="26" alt="">PinkScan</a>
+  <nav>
+    <a href="{prefix}/performance" data-t="results"></a>
+    <a href="{prefix}/about" data-t="about"></a>
+    <a href="https://github.com/nasslahsen/pinkscan-breast-ultrasound">GitHub</a>
+  </nav>
+  <a class="lang" href="{other_path}" hreflang="{other}" aria-label="{other_name}">{other_code}</a>
+</header>
+
+<div class="options">
+  <button type="button" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2.5h6a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span data-t="open"></span></button>
+  <input type="file" id="file" accept="image/png,image/jpeg" hidden>
+  <span class="gap"></span>
+  <button type="button" id="save-png" disabled data-t="savePicture"></button>
+  <button type="button" id="save-pdf" disabled data-t="saveReport"></button>
+</div>
+
+<main>
+  <aside class="library">
+    <h2 class="tab" data-t="library"></h2>
+    <ul id="samples"></ul>
+    <p class="hint" data-t="dropHint"></p>
+  </aside>
+
+  <section class="stage">
+    <div class="doc">
+      <p id="name"></p>
+      <div class="views" role="group" id="views">
+        <button type="button" data-view="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span data-t="viewScan"></span></button>
+        <button type="button" data-view="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 2v20"/></svg><span data-t="viewCompare"></span></button>
+        <button type="button" data-view="heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span data-t="viewHeatmap"></span></button>
+      </div>
+    </div>
+    <div class="canvas" id="canvas">
+      <div class="picture" id="picture">
+        <canvas id="scan" role="img"></canvas>
+        <canvas id="heat" role="img"></canvas>
+        <input id="wipe" type="range" min="0" max="100" step="0.5" value="50" data-label="wipe">
+        <span class="handle" aria-hidden="true"><i></i></span>
+        <b class="tag left" data-t="viewScan"></b><b class="tag right" data-t="viewHeatmap"></b>
+      </div>
+      <p class="busy" id="busy" role="status" hidden></p>
+      <p class="drop" data-t="dropHere"></p>
+    </div>
+    <p class="status"><span id="size"></span><span data-t="privacy"></span></p>
+  </section>
+
+  <aside class="side">
+    <section class="result" aria-live="polite">
+      <h2 class="tab" data-t="result"></h2>
+      <div class="body">
+        <p class="verdict"><b id="score">–</b><span><strong id="says"></strong><em id="truth"></em></span></p>
+        <div class="scale" aria-hidden="true"><i id="mark" hidden></i><u></u><span>0</span><em id="threshold"></em><span>1</span></div>
+        <p class="note" data-t="scoreNote"></p>
+      </div>
+    </section>
+
+    <section class="heatmap">
+      <h2 class="tab" data-t="viewHeatmap"></h2>
+      <div class="body">
+        <p class="label" data-t="target"></p>
+        <div class="switch" id="targets" role="group" data-label="target">
+          <button type="button" data-target="benign"></button><button type="button" data-target="malignant"></button>
+        </div>
+        <label class="slide"><span data-t="strength"></span><output id="strength-value"></output><input type="range" id="strength" min="0" max="100" step="5" value="45"></label>
+        <p class="label" data-t="colours"></p>
+        <div class="switch" id="colours" role="group" data-label="colours">
+          <button type="button" data-colours="pink"><i class="pink"></i><span data-t="pink"></span></button><button type="button" data-colours="rainbow"><i class="rainbow"></i><span data-t="rainbow"></span></button>
+        </div>
+        <p class="note" id="heat-note" data-t="heatNote"></p>
+      </div>
+    </section>
+
+    <section class="session">
+      <h2 class="tab"><span data-t="session"></span><button type="button" id="save-csv" disabled>CSV</button></h2>
+      <ol id="history"></ol>
+    </section>
+
+    <p class="warning" data-t="warning"></p>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script type="application/json" id="data">{data}</script>
+</body>
+</html>

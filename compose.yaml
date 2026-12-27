@@ -1,0 +1,6 @@
+services:
+  pinkscan:
+    build: .
+    image: pinkscan:latest
+    ports:
+      - "8501:8501"
