@@ -1,0 +1,94 @@
+/* PinkScan design tokens: one hue, from hot pink to white (to near-black in dark mode).
+   Hot pink marks one thing per page: the hero, the main button or a malignant result. Apple devices use their system font, everything else uses Inter.
+   Dark mode swaps the same variables when the theme marker is present. */
+
+:root {
+  --pink-50: #FFF2F8;
+  --pink-100: #FFE0EE;
+  --pink-200: #FFC2DD;
+  --pink-300: #FF8CC0;
+  --pink-400: #FF4F9E;
+  --pink-500: #F0217F;
+  --pink-600: #E0106F;
+  --pink-700: #A8004F;
+
+  /* Solid colour blocks, with the text colour that is readable on each */
+  --gradient-stage: linear-gradient(100deg, #E0106F 0%, #E0106F 34%, #F14C98 52%, #FF9CC8 74%, #FFDCEB 100%);
+  --gradient-stage-tall: linear-gradient(180deg, #E0106F 0%, #E0106F 48%, #FF7DB7 78%, #FFDCEB 100%);
+  --gradient-page: linear-gradient(180deg, #FFDCEB 0, #FFF7FA 720px);
+  --gradient-hot: linear-gradient(180deg, #E0106F, #EB3F8B);
+  --gradient-soft: linear-gradient(180deg, #FFC2DD, #FFF2F8);
+  --on-soft: #45021F;
+  --fill-hot: #E0106F;
+  --on-fill: #FFFFFF;
+
+  --white: #FFFFFF;
+  --tile: #FFFFFF;
+  --text-primary: #1D1D1F;
+  --border-soft: #F7D3E3;
+  --bg-page: #FFF7FA;
+
+  --success: #0B7A5C;
+  --success-bg: #DDF4EB;
+  --danger: #C21735;
+  --danger-bg: #FFE3E6;
+
+  --shadow-sm: 0 4px 14px rgba(28, 23, 34, 0.055);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.22s var(--ease);
+
+  --radius-sm: 14px;
+  --radius-card: 28px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --font-heading: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+
+  --nav-height: 56px;
+  --page-top: 96px;
+  --page-width: 1200px;
+  --page-gutter: 32px;
+  --scrollbar: 10px; /* Streamlit's own width; touch screens overlay it */
+
+  /* The grid: every box starts and ends on the same lines, with one gap and one padding */
+  --gap: 20px;
+  --pad: 32px;
+}
+
+body:has(.ps-theme-dark) {
+  --pink-50: #2A0F1D;
+  --pink-100: #35111F;
+  --pink-200: #5C1C3D;
+  --pink-300: #B02A6C;
+  --pink-400: #FF4F9E;
+  --pink-500: #FF6BAF;
+  --pink-600: #FF7AB8;
+  --pink-700: #FFA6D0;
+
+  --gradient-stage: linear-gradient(100deg, #E0106F 0%, #E0106F 34%, #B80D5C 58%, #7A0A3F 100%);
+  --gradient-stage-tall: linear-gradient(180deg, #E0106F 0%, #E0106F 48%, #7A0A3F 100%);
+  --gradient-page: linear-gradient(180deg, #3A0D22 0, #0F040A 720px);
+  --gradient-soft: linear-gradient(180deg, #5C1C3D, #210D18);
+  --on-soft: #FFE3F0;
+
+  --white: #210D18;
+  --tile: #210D18;
+  --text-primary: #F5F5F7;
+  --border-soft: #3D2230;
+  --bg-page: #0F040A;
+
+  --success: #6EE7A5;
+  --success-bg: rgba(110, 231, 165, 0.12);
+  --danger: #FF8A8A;
+  --danger-bg: rgba(255, 138, 138, 0.12);
+
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+@media (hover: none) {
+  :root {
+    --scrollbar: 0px;
+  }
+}

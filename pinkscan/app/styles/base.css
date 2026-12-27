@@ -1,0 +1,280 @@
+/* Page, typography and native Streamlit widgets, driven by the tokens. */
+
+html,
+body,
+[data-testid="stApp"],
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  background: var(--bg-page) !important;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  padding: 0 var(--page-gutter) 72px;
+}
+
+/* Room for the scrollbar on both sides keeps the page centred under the floating bar */
+[data-testid="stMain"] {
+  scrollbar-gutter: stable both-edges;
+  background: var(--gradient-page) no-repeat !important;
+}
+
+/* One vertical rhythm for everything Streamlit stacks */
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {
+  gap: var(--gap);
+}
+
+.ps-theme-marker {
+  display: none;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6,
+[data-testid="stHeading"] * {
+  font-family: var(--font-heading) !important;
+  color: var(--text-primary) !important;
+  letter-spacing: 0;
+}
+
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stCaptionContainer"],
+[data-testid="stWidgetLabel"] p {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+  color: var(--text-primary) !important;
+  font-size: 16px !important;
+  opacity: 1 !important;
+}
+
+[data-testid="stMarkdownContainer"] strong {
+  color: var(--text-primary);
+}
+
+[data-testid="stMarkdownContainer"] a,
+[data-testid="stCaptionContainer"] a,
+.ps-link {
+  color: var(--pink-600) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+[data-testid="stMarkdownContainer"] a:hover,
+.ps-link:hover {
+  text-decoration: underline;
+}
+
+[data-testid="stMarkdownContainer"] code {
+  background: var(--pink-50);
+  color: var(--pink-700);
+  border-radius: 4px;
+}
+
+/* Buttons: outlined pink by default, filled pink for primary */
+.stButton button,
+[data-testid="stDownloadButton"] button,
+[data-testid="stPageLink"] a,
+[data-testid="stLinkButton"] a {
+  min-height: 44px;
+  border-radius: var(--radius-pill) !important;
+  border: 0 !important;
+  background: var(--pink-100) !important;
+  color: var(--pink-700) !important;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.stButton button:hover,
+[data-testid="stDownloadButton"] button:hover,
+[data-testid="stPageLink"] a:hover,
+[data-testid="stLinkButton"] a:hover {
+  background: var(--pink-200) !important;
+}
+
+.stButton button *,
+[data-testid="stDownloadButton"] button *,
+[data-testid="stPageLink"] a *,
+[data-testid="stLinkButton"] a * {
+  color: inherit !important;
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+
+.stButton button[kind="primary"],
+[data-testid="stPageLink"].ps-primary a,
+.st-key-ps-cta .st-key-ps-cta-primary [data-testid="stPageLink"] a {
+  background: var(--fill-hot) !important;
+  border-color: var(--fill-hot) !important;
+  color: var(--on-fill) !important;
+}
+
+.stButton button[kind="primary"]:hover,
+.st-key-ps-cta .st-key-ps-cta-primary [data-testid="stPageLink"] a:hover {
+  background: var(--pink-700) !important;
+  color: var(--bg-page) !important;
+}
+
+.stButton button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-testid="stPageLink"] a {
+  display: flex;
+  justify-content: center;
+  padding: 9px 16px;
+}
+
+/* Inputs, select boxes and the file uploader */
+[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] > div > div,
+[data-baseweb="input"] > div,
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--white) !important;
+  border-color: var(--pink-300) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+[data-baseweb="select"] *,
+[data-testid="stSelectbox"] > div > div * {
+  color: var(--text-primary) !important;
+}
+
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] {
+  background: var(--white) !important;
+}
+
+[data-baseweb="popover"] li {
+  color: var(--text-primary) !important;
+}
+
+[data-baseweb="popover"] li:hover,
+[data-baseweb="popover"] li[aria-selected="true"] {
+  background: var(--pink-50) !important;
+}
+
+[data-testid="stFileUploader"] section {
+  border: 2px dashed var(--pink-300) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--pink-50) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+  border: 1px solid var(--pink-300) !important;
+  background: var(--white) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button * {
+  color: var(--pink-600) !important;
+}
+
+/* Sliders: room for the value above the handle */
+[data-testid="stSlider"] [data-testid="stWidgetLabel"] {
+  margin-bottom: 10px;
+}
+
+/* Segmented controls (image source) */
+[data-testid="stButtonGroup"] button {
+  flex: 1 1 0 !important;
+  min-height: 40px;
+  border-color: var(--pink-200) !important;
+  background: var(--white) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+[data-testid="stButtonGroup"] button[aria-checked="true"] {
+  background: var(--fill-hot) !important;
+  border-color: var(--fill-hot) !important;
+  color: var(--on-fill) !important;
+}
+
+[data-testid="stButtonGroup"] button[aria-checked="true"] * {
+  color: inherit !important;
+}
+
+/* Expanders and alerts */
+[data-testid="stExpander"] details {
+  border: 1px solid var(--border-soft) !important;
+  border-radius: var(--radius-card) !important;
+  background: var(--white) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+  color: var(--text-primary) !important;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+[data-testid="stAlert"] {
+  border-radius: var(--radius-card);
+}
+
+[data-testid="stAlertContentInfo"] {
+  background: var(--pink-50) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stAlertContentError"] {
+  background: var(--danger-bg) !important;
+  color: var(--danger) !important;
+}
+
+[data-testid="stAlertContentInfo"] *,
+[data-testid="stAlertContentError"] * {
+  color: inherit !important;
+}
+
+/* Columns use the grid gap */
+[data-testid="stHorizontalBlock"] {
+  gap: var(--gap) !important;
+}
+
+/* Images and charts sit in soft rounded frames */
+[data-testid="stImage"] img {
+  border-radius: var(--radius-card);
+}
+
+[data-testid="stImageCaption"] {
+  color: var(--text-primary) !important;
+}
+
+.stPlotlyChart {
+  overflow: visible !important;
+}
+
+hr {
+  border-color: var(--border-soft) !important;
+}
+
+/* Fullscreen button that Streamlit shows over images and charts */
+[data-testid="stElementToolbarButtonContainer"] {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--white) !important;
+}
+
+[data-testid="stElementToolbarButton"] * {
+  color: var(--text-primary) !important;
+}

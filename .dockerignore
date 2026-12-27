@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!.streamlit/config.toml
+!app.py
+!pinkscan/**
+!models/**
+!data/samples/**
+!static/**
+**/__pycache__

@@ -1,0 +1,43 @@
+[server]
+headless = true
+maxUploadSize = 10
+# Serves ./static (the self-hosted fonts) at app/static/.
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+# Base theme. The full design system, including dark mode, is in pinkscan/app/styles/.
+[theme]
+base = "light"
+primaryColor = "#E0106F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFE0EE"
+textColor = "#1D1D1F"
+borderColor = "#FFC2DD"
+baseRadius = "14px"
+font = "Inter"
+headingFont = "Inter"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-700-normal.woff2"
+weight = 700

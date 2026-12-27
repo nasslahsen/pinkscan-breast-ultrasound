@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-09-30T15:23:07+00:00",
+  "model": {
+    "file": "pinkscan_mobilenetv2.keras",
+    "architecture": "MobileNetV2 (ImageNet weights) + global average pooling + dropout + sigmoid unit",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "score": "sigmoid output trained with class weights; not a calibrated probability"
+  },
+  "dataset": {
+    "name": "Curated BUSI",
+    "curators": "Aumente-Maestro C., D\u00edez J., Remeseiro B.",
+    "curation_paper": "Comput. Methods Programs Biomed. 260:108540 (2025)",
+    "curation_doi": "10.1016/j.cmpb.2024.108540",
+    "doi": "10.5281/zenodo.19047974",
+    "url": "https://doi.org/10.5281/zenodo.19047974",
+    "license": "CC BY 4.0",
+    "source_dataset": "BUSI (Al-Dhabyani et al., Data in Brief 28:104863, 2020)",
+    "source_doi": "10.1016/j.dib.2019.104863",
+    "images": 386,
+    "by_class": {
+      "benign": 222,
+      "malignant": 164
+    }
+  },
+  "grouping": {
+    "method": "connected components of same-class pairs with NCC >= threshold on 16x16 grayscale thumbnails",
+    "ncc_threshold": 0.93,
+    "groups": 369,
+    "multi_image_groups": 9,
+    "images_in_multi_image_groups": 26,
+    "largest_group": 7,
+    "cross_class_pairs_not_linked": 3
+  },
+  "split": {
+    "seed": 42,
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "counts": {
+      "train": {
+        "benign": {
+          "images": 156,
+          "groups": 149
+        },
+        "malignant": {
+          "images": 115,
+          "groups": 105
+        }
+      },
+      "validation": {
+        "benign": {
+          "images": 33,
+          "groups": 33
+        },
+        "malignant": {
+          "images": 25,
+          "groups": 25
+        }
+      },
+      "test": {
+        "benign": {
+          "images": 33,
+          "groups": 33
+        },
+        "malignant": {
+          "images": 24,
+          "groups": 24
+        }
+      }
+    }
+  },
+  "training": {
+    "head_epochs_run": 20,
+    "finetune_epochs_run": 8,
+    "finetune_layers": 40,
+    "batch_size": 16,
+    "class_weight": {
+      "0": 0.8685897435897436,
+      "1": 1.1782608695652175
+    }
+  },
+  "threshold": {
+    "value": 0.7047551870346069,
+    "rule": "highest threshold with validation sensitivity >= 0.90",
+    "min_sensitivity": 0.9,
+    "validation": {
+      "threshold": 0.7047551870346069,
+      "confusion": {
+        "tp": 23,
+        "fn": 2,
+        "fp": 3,
+        "tn": 30
+      },
+      "sensitivity": {
+        "value": 0.92,
+        "ci95": [
+          0.7503348787704218,
+          0.977780066308908
+        ],
+        "k": 23,
+        "n": 25
+      },
+      "specificity": {
+        "value": 0.9090909090909091,
+        "ci95": [
+          0.7642705646564897,
+          0.968596628950737
+        ],
+        "k": 30,
+        "n": 33
+      },
+      "ppv": {
+        "value": 0.8846153846153846,
+        "ci95": [
+          0.7102370691310166,
+          0.959968281788505
+        ],
+        "k": 23,
+        "n": 26
+      },
+      "npv": {
+        "value": 0.9375,
+        "ci95": [
+          0.7985253275199642,
+          0.9826897968048427
+        ],
+        "k": 30,
+        "n": 32
+      }
+    }
+  },
+  "test": {
+    "threshold": 0.7047551870346069,
+    "confusion": {
+      "tp": 16,
+      "fn": 8,
+      "fp": 7,
+      "tn": 26
+    },
+    "sensitivity": {
+      "value": 0.6666666666666666,
+      "ci95": [
+        0.4670595949408046,
+        0.8202802131162036
+      ],
+      "k": 16,
+      "n": 24
+    },
+    "specificity": {
+      "value": 0.7878787878787878,
+      "ci95": [
+        0.6224802241287064,
+        0.8932411343356381
+      ],
+      "k": 26,
+      "n": 33
+    },
+    "ppv": {
+      "value": 0.6956521739130435,
+      "ci95": [
+        0.49133870939427393,
+        0.8439617197902755
+      ],
+      "k": 16,
+      "n": 23
+    },
+    "npv": {
+      "value": 0.7647058823529411,
+      "ci95": [
+        0.6000353719173557,
+        0.8756316189075566
+      ],
+      "k": 26,
+      "n": 34
+    },
+    "auc": {
+      "value": 0.8017676767676768,
+      "ci95": [
+        0.6717143658810325,
+        0.9116179653679654
+      ]
+    },
+    "fpr": [
+      0.0,
+      0.0,
+      0.0303,
+      0.0303,
+      0.0606,
+      0.0606,
+      0.0909,
+      0.0909,
+      0.1212,
+      0.1212,
+      0.2121,
+      0.2121,
+      0.2424,
+      0.2424,
+      0.2727,
+      0.2727,
+      0.4242,
+      0.4242,
+      0.5455,
+      0.5455,
+      0.7879,
+      0.7879,
+      0.9394,
+      0.9394,
+      1.0
+    ],
+    "tpr": [
+      0.0,
+      0.0417,
+      0.0417,
+      0.3333,
+      0.3333,
+      0.4583,
+      0.4583,
+      0.5833,
+      0.5833,
+      0.625,
+      0.625,
+      0.6667,
+      0.6667,
+      0.7083,
+      0.7083,
+      0.8333,
+      0.8333,
+      0.875,
+      0.875,
+      0.9167,
+      0.9167,
+      0.9583,
+      0.9583,
+      1.0,
+      1.0
+    ],
+    "n_images": 57,
+    "n_groups": 57
+  },
+  "leakage_audit": {
+    "description": "highest thumbnail NCC between each test image and any training image",
+    "max": 0.9301635483507713,
+    "median": 0.8347570265764706,
+    "test_images_above_0.90": 5
+  }
+}

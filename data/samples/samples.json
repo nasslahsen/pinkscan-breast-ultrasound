@@ -1,0 +1,45 @@
+{
+  "dataset": {
+    "name": "Curated BUSI",
+    "curators": "Aumente-Maestro C., D\u00edez J., Remeseiro B.",
+    "curation_paper": "Comput. Methods Programs Biomed. 260:108540 (2025)",
+    "curation_doi": "10.1016/j.cmpb.2024.108540",
+    "doi": "10.5281/zenodo.19047974",
+    "url": "https://doi.org/10.5281/zenodo.19047974",
+    "license": "CC BY 4.0",
+    "source_dataset": "BUSI (Al-Dhabyani et al., Data in Brief 28:104863, 2020)",
+    "source_doi": "10.1016/j.dib.2019.104863"
+  },
+  "samples": [
+    {
+      "file": "benign_01.png",
+      "label": "benign",
+      "source_file": "Curated BUSI/images/benign_id_357.png"
+    },
+    {
+      "file": "benign_02.png",
+      "label": "benign",
+      "source_file": "Curated BUSI/images/benign_id_343.png"
+    },
+    {
+      "file": "benign_03.png",
+      "label": "benign",
+      "source_file": "Curated BUSI/images/benign_id_388.png"
+    },
+    {
+      "file": "malignant_01.png",
+      "label": "malignant",
+      "source_file": "Curated BUSI/images/malignant_id_148.png"
+    },
+    {
+      "file": "malignant_02.png",
+      "label": "malignant",
+      "source_file": "Curated BUSI/images/malignant_id_84.png"
+    },
+    {
+      "file": "malignant_03.png",
+      "label": "malignant",
+      "source_file": "Curated BUSI/images/malignant_id_108.png"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pinkscan-web",
+  "private": true,
+  "description": "Browser libraries copied into the static website by scripts/build_site.py",
+  "dependencies": {
+    "jspdf": "4.2.1",
+    "onnxruntime-web": "1.31.1",
+    "plotly.js-cartesian-dist-min": "4.4.0"
+  }
+}

@@ -1,0 +1,180 @@
+/* The top bar: Streamlit's native header and top navigation, restyled as a floating
+   glass bar. Native navigation keeps the mobile drawer working. */
+
+header[data-testid="stHeader"] {
+  top: 16px;
+  left: 50%;
+  right: auto;
+  width: min(var(--page-width), calc(100vw - 2 * var(--page-gutter) - 2 * var(--scrollbar)));
+  height: var(--nav-height);
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(22px);
+  box-shadow: 0 14px 40px -14px rgba(110, 0, 74, 0.42);
+}
+
+body:has(.ps-theme-dark) header[data-testid="stHeader"] {
+  background: rgba(33, 13, 24, 0.84) !important;
+}
+
+header [data-testid="stToolbar"] {
+  height: var(--nav-height);
+  padding: 0 8px;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Brand: logo + "PinkScan" wordmark */
+[data-testid="stHeaderLogo"] {
+  order: 0;
+  height: 34px !important;
+  width: 34px;
+}
+
+/* The wordmark sits after the logo image, inside the logo's own wrapper */
+header :has(> img[data-testid="stHeaderLogo"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto !important;
+  margin-right: 24px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+header :has(> img[data-testid="stHeaderLogo"])::after {
+  content: "PinkScan";
+  color: var(--pink-600);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* Page links as plain text; the current page is pink */
+[data-testid="stTopNavLinkContainer"] {
+  order: 2;
+}
+
+[data-testid="stTopNavLink"] {
+  height: 36px;
+  padding: 6px 14px !important;
+  justify-content: center;
+  background: transparent !important;
+}
+
+[data-testid="stTopNavLink"] *,
+[data-testid="stTopNavLink"] span {
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
+
+[data-testid="stTopNavLink"]:hover *,
+[data-testid="stTopNavLink"][aria-current="page"] * {
+  color: var(--pink-600) !important;
+}
+
+[data-testid="stTopNavLink"][aria-current="page"] * {
+  font-weight: 600 !important;
+}
+
+[data-testid="stExpandSidebarButton"] {
+  order: 2;
+}
+
+[data-testid="stExpandSidebarButton"] * {
+  color: var(--pink-600) !important;
+}
+
+/* The language and theme pills replace Streamlit's own menu */
+[data-testid="stMainMenu"] {
+  display: none;
+}
+
+/* Language and theme pills, pinned to the right of the bar */
+.st-key-ps-toolbar {
+  position: fixed;
+  top: 29px;
+  right: calc(50vw - min(var(--page-width), 100vw - 2 * var(--page-gutter) - 2 * var(--scrollbar)) / 2 + 16px);
+  z-index: 999991;
+  width: auto !important;
+  gap: 8px !important;
+}
+
+.st-key-ps-toolbar .stButton button {
+  min-width: 48px;
+  min-height: 34px;
+  height: 34px;
+  padding: 4px 14px;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  background: var(--pink-100) !important;
+  color: var(--pink-700) !important;
+}
+
+.st-key-ps-toolbar .stButton button p {
+  font-family: var(--font-heading);
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.st-key-ps-toolbar .stButton button:hover {
+  background: var(--pink-200) !important;
+}
+
+/* Mobile drawer (Streamlit collapses the top navigation into a sidebar) */
+[data-testid="stSidebar"] {
+  background: var(--white) !important;
+  border-right: 1px solid var(--border-soft);
+}
+
+[data-testid="stSidebarNavLink"] {
+  min-height: 40px;
+  margin: 2px 0;
+  padding: 8px 16px !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+[data-testid="stSidebarNavLink"] * {
+  color: var(--text-primary) !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+}
+
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+  background: var(--fill-hot) !important;
+}
+
+[data-testid="stSidebarNavLink"][aria-current="page"] * {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 760px) {
+  header [data-testid="stToolbar"] {
+    padding: 0 12px;
+  }
+
+  header :has(> img[data-testid="stHeaderLogo"])::after {
+    font-size: 20px;
+  }
+
+  .st-key-ps-toolbar .stButton button {
+    min-width: 40px;
+    padding: 4px 10px;
+  }
+
+  :root {
+    --page-gutter: 16px;
+    --pad: 24px;
+  }
+
+  [data-testid="stMainBlockContainer"] {
+    padding: 0 var(--page-gutter);
+  }
+}
