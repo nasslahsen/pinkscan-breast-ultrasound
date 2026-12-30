@@ -21,8 +21,6 @@ Then it shows which part of the image drove the score.
 
 </div>
 
-<!-- WHY: two or three sentences from Oumayma go here. Why this project? -->
-
 <a href="https://pinkscan.oumayma.workers.dev"><img src="docs/images/demo.webp" width="100%" alt="PinkScan in use: choosing a scan, running the model, comparing the heatmaps, moving the threshold and switching to dark mode"></a>
 
 PinkScan gives each scan a score from 0 to 1, and shows what the score is based on. The model runs
@@ -36,8 +34,8 @@ inside your browser, so your image never leaves your device.
 <img src="docs/images/layers.webp" width="100%" alt="One scan on its way through the network: the scan, the first layer, halfway, the last layer, the areas that counted, and the score of 0.80, malignant">
 
 These are the real signals of the network for one scan. It is a MobileNetV2, fine-tuned on 271
-ultrasound images. The image gets smaller along the way, and
-the last layer only has 49 squares left.
+ultrasound images. The image gets smaller along the way, and the last layer only has 49 squares left.
+
 At 0.705 or above, the lesion is classified as malignant. This threshold was set on 58 other images,
 before the final test.
 
@@ -61,14 +59,14 @@ cancer, bottom left.
 <img src="docs/images/wall.webp" width="100%" alt="The 57 test scans. As the threshold moves, the scans above it turn pink. At 0.705, 16 of 24 malignant scans are caught, with 7 false alarms among 33 benign ones">
 
 These are all 57 scans of the final test. A scan turns pink when its score reaches the
-threshold, which means the model calls it malignant. A lower threshold catches more cancers and raises more false alarms. You can move it yourself
-in the app.
+threshold, which means the model calls it malignant. A lower threshold catches more cancers and raises
+more false alarms. You can move it yourself in the app.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Ultrasound image] --> B[Resize<br>224 by 224, gray]
+    A[Ultrasound image] --> B[Resize<br>224 by 224, grey]
     B --> C[MobileNetV2<br>fine-tuned]
     C --> D[Score<br>0 to 1]
     C --> E[Heatmap<br>what counted]
@@ -101,6 +99,8 @@ A ROC AUC of 0.5 is a coin toss and 1 is perfect. The model misses a third of th
 in both tests, and raises more false alarms on the images from Brazil, which come from another
 hospital and other scanners. That is too many errors for use with patients. See
 [all results](docs/results.md).
+
+203 automatic tests check the app, the model file and the website.
 
 ## Run it yourself
 
@@ -149,7 +149,7 @@ To train the model again or run the tests, see [reproducing the results](docs/re
 ## Credits
 
 Made by **Oumayma Nasslahsen**, biomedical engineering student at the
-École Supérieure Mohammed VI d’Ingénieurs en Sciences de la Santé, Rabat. Supervised by **Mohamed Lazaar**.
+École Supérieure Mohammed VI d’Ingénieurs en Sciences de la Santé, Rabat. Supervised by **Pr. Mohamed Lazaar**.
 
 The ultrasound images come from Curated BUSI (Aumente-Maestro et al.) and BUS-BRA (Gómez-Flores et
 al.), both under CC BY 4.0. [Full references](docs/data.md#references).
